@@ -3,9 +3,10 @@
 <p align="center"><strong>From Predictive Power to Policy Learnability</strong></p>
 <p align="center">面向机器人控制的视频–动作模型</p>
 <p align="center">
-  <a href="https://zerith-25-review.kindpetal17.chatgpt.site/">📖 研究博客</a> &nbsp;·&nbsp;
-  <a href="https://zerith-25-review.kindpetal17.chatgpt.site/assets/ZERITH-2.5-v1.0.pdf">📄 技术报告</a> &nbsp;·&nbsp;
+  <a href="https://zerith.com/blog/zerith-2-5/">📖 研究博客</a> &nbsp;·&nbsp;
+  <a href="https://zerith.com/blog/zerith-2-5/assets/ZERITH-V2.5-v1.0.pdf">📄 技术报告</a> &nbsp;·&nbsp;
   <a href="#模型权重">🤗 模型权重</a> &nbsp;·&nbsp;
+  <a href="#数据集">🗂️ 数据集</a> &nbsp;·&nbsp;
   <a href="#快速开始">🚀 快速开始</a>
 </p>
 <p align="center">
@@ -32,12 +33,12 @@ https://github.com/user-attachments/assets/1affaaa2-3db4-4007-8057-791f7171996b
 - **预测监督的方式很关键。** 覆盖较宽噪声范围的适配带来明显收益；仅在部署使用的纯噪声水平上适配，无法复现这一收益。
 - **收益跟随适配后的视频模型。** 适配权重保留在视频模型中时，收益得以保留；仅用它们初始化动作策略时，收益消失。
 
-研究方法、受控实验和进一步分析详见[研究博客](https://zerith-25-review.kindpetal17.chatgpt.site/)
-和[技术报告](https://zerith-25-review.kindpetal17.chatgpt.site/reader.html)。
+研究方法、受控实验和进一步分析详见[研究博客](https://zerith.com/blog/zerith-2-5/)
+和[技术报告](https://arxiv.org/abs/2611.23746)。
 
 ## 最新动态
 
-- **2026-11-04：** [ZERITH 2.5 研究预览](https://zerith-25-review.kindpetal17.chatgpt.site/)介绍了模型、基准结果和真机演示。
+- **2026-11-15：** [正式研究博客](https://zerith.com/blog/zerith-2-5/)和 [Zerith-H1-1K 数据集](https://huggingface.co/datasets/OpenZerith/Zerith-H1-1K)已发布。
 
 ## 基准测试结果
 
@@ -52,7 +53,7 @@ https://github.com/user-attachments/assets/1affaaa2-3db4-4007-8057-791f7171996b
 表中数值均为任务成功率，ZERITH 2.5 为报告中的**完整系统**结果；基线保留各自
 来源的评测协议。† MetaWorld 基线对四个难度组的成功率等权平均，ZERITH 2.5
 则按评测 episode 汇总成功率。模型变体、任务范围及比较条件见
-[报告表 4–5](https://zerith-25-review.kindpetal17.chatgpt.site/reader.html#page=12)。
+[报告表 4–5](https://zerith.com/blog/zerith-2-5/assets/ZERITH-V2.5-v1.0.pdf#page=12)。
 “—”表示未报告结果。点击基准名称可查看评测指南。
 
 ### 真机评测与演示
@@ -61,11 +62,10 @@ https://github.com/user-attachments/assets/1affaaa2-3db4-4007-8057-791f7171996b
 | :--- | :---: | :---: | :---: | :---: |
 | 抓放 | 100 | **97%** | 95% | 84% |
 | 套袋 | 20 | **40%** | 35% | 15% |
-| 双臂装配 | 20 | **10%** | **10%** | 0% |
 
-成功率来自[报告表 6](https://zerith-25-review.kindpetal17.chatgpt.site/reader.html#page=14)。
-[演示视频](https://zerith-25-review.kindpetal17.chatgpt.site/#real-world)展示了套袋、
-SKU 分拣和双臂装配，各片段标有播放速度；SKU 分拣为定性展示。
+成功率来自[报告表 6](https://zerith.com/blog/zerith-2-5/assets/ZERITH-V2.5-v1.0.pdf#page=14)。
+[演示视频](https://zerith.com/blog/zerith-2-5/#field)展示了套袋、
+SKU 分拣，各片段标有播放速度；SKU 分拣为定性展示。
 
 ## 模型权重
 
@@ -80,6 +80,10 @@ SKU 分拣和双臂装配，各片段标有播放速度；SKU 分拣为定性展
 
 上述 Hub 仓库需要访问权限。仿真策略采用 FP32 推理；所需编码器已包含在
 Quick Start 的下载脚本中。
+
+## 数据集
+
+**[Zerith-H1-1K](https://huggingface.co/datasets/OpenZerith/Zerith-H1-1K)** 包含约 **1,129 小时**、**356 个任务配置**的 H1 真机示范，采用 LeRobot v3.0 格式，提供三路 RGB 视频、机器人动作与状态，以及中文任务标注。数据集页面提供按任务下载和加载示例，数据采用 **CC BY-NC-SA 4.0** 许可。
 
 ## 快速开始
 
@@ -99,8 +103,8 @@ Ubuntu/Debian 先安装系统依赖；以 root 登录时去掉 `sudo`：
 sudo apt-get update
 sudo apt-get install -y git curl
 
-git clone https://github.com/inFpZero/ZERITH-2.5.git
-cd ZERITH-2.5
+git clone https://github.com/ZERITH-ZLab/ZERITH-V2.5.git
+cd ZERITH-V2.5
 sudo bash scripts/install_libero_system_deps.sh
 conda create --override-channels -c conda-forge -n zerith-inference python=3.12 pip -y
 conda activate zerith-inference
@@ -219,15 +223,15 @@ conda run --no-capture-output -n zerith-libero-plus --cwd simulation python -m z
 
 使用 ZERITH 2.5 开展研究时，请参阅技术报告：
 
-**[ZERITH 2.5: From Predictive Power to Policy Learnability](https://zerith-25-review.kindpetal17.chatgpt.site/reader.html)** — ZERITH Z-Lab，Zerith Robotics。
+**[ZERITH V2.5: From Predictive Power to Policy Learnability](https://arxiv.org/abs/2611.23746)** — ZERITH Z-Lab，Zerith Robotics。
 
 ```bibtex
 @techreport{han2026zerith25,
-  title = {ZERITH 2.5: From Predictive Power to Policy Learnability},
+  title = {ZERITH V2.5: From Predictive Power to Policy Learnability},
   author = {Chenxi Han and Xinmiao Yu and Epoch and Orion and Luke and Bin Qian and Dusk and Lyra and Cal and Alvin and Hongbo Duan and Alex and Jiahe Han and Tao Zhang and Guoping Pan and Houde Liu and Yi Cheng},
   institution = {ZERITH Z-Lab},
   year = {2026},
-  url = {https://zerith-25-review.kindpetal17.chatgpt.site/assets/ZERITH-2.5-v1.0.pdf}
+  url = {https://arxiv.org/abs/2611.23746}
 }
 ```
 

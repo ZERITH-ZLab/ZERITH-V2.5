@@ -3,9 +3,10 @@
 <p align="center"><strong>From Predictive Power to Policy Learnability</strong></p>
 <p align="center">A video–action model for robot control</p>
 <p align="center">
-  <a href="https://zerith-25-review.kindpetal17.chatgpt.site/">📖 Research Blog</a> &nbsp;·&nbsp;
-  <a href="https://zerith-25-review.kindpetal17.chatgpt.site/assets/ZERITH-2.5-v1.0.pdf">📄 Technical Report</a> &nbsp;·&nbsp;
+  <a href="https://zerith.com/blog/zerith-2-5/">📖 Research Blog</a> &nbsp;·&nbsp;
+  <a href="https://zerith.com/blog/zerith-2-5/assets/ZERITH-V2.5-v1.0.pdf">📄 Technical Report</a> &nbsp;·&nbsp;
   <a href="#model-zoo">🤗 Model Weights</a> &nbsp;·&nbsp;
+  <a href="#dataset">🗂️ Dataset</a> &nbsp;·&nbsp;
   <a href="#quick-start">🚀 Quick Start</a>
 </p>
 <p align="center">
@@ -34,13 +35,13 @@ experiments show that:
 - **The predictive supervision matters.** Adaptation across a broad range of noise levels yields a substantial gain; adaptation only at the pure-noise level used at deployment does not reproduce it.
 - **The gain follows the adapted video model.** It persists when adapted weights remain in the video model, but disappears when those weights are used only to initialize the action policy.
 
-See the [research blog](https://zerith-25-review.kindpetal17.chatgpt.site/) and
-[technical report](https://zerith-25-review.kindpetal17.chatgpt.site/reader.html)
+See the [research blog](https://zerith.com/blog/zerith-2-5/) and
+[technical report](https://arxiv.org/abs/2611.23746)
 for the methodology, controlled studies and analysis.
 
 ## News
 
-- **2026-11-04:** The [ZERITH 2.5 research preview](https://zerith-25-review.kindpetal17.chatgpt.site/) presents the model, benchmark results and real-robot demonstrations.
+- **2026-11-15:** The [official research blog](https://zerith.com/blog/zerith-2-5/) and [Zerith-H1-1K dataset](https://huggingface.co/datasets/OpenZerith/Zerith-H1-1K) are available.
 
 ## Benchmark Results
 
@@ -56,7 +57,7 @@ All values are task success rates. These are the report's **complete-system**
 results; baseline values retain their source-specific evaluation protocols.
 † MetaWorld baselines average the four difficulty-group success rates equally,
 whereas ZERITH 2.5 pools successes over evaluation episodes. See
-[Tables 4–5](https://zerith-25-review.kindpetal17.chatgpt.site/reader.html#page=12)
+[Tables 4–5](https://zerith.com/blog/zerith-2-5/assets/ZERITH-V2.5-v1.0.pdf#page=12)
 for model variants, task coverage and comparison conditions. A dash indicates an
 unreported result. Click a benchmark name for the evaluation guide.
 
@@ -66,12 +67,11 @@ unreported result. Click a benchmark name for the evaluation guide.
 | :--- | :---: | :---: | :---: | :---: |
 | Pick and place | 100 | **97%** | 95% | 84% |
 | Bin lining | 20 | **40%** | 35% | 15% |
-| Bimanual assembly | 20 | **10%** | **10%** | 0% |
 
 Success rates are from
-[Table 6](https://zerith-25-review.kindpetal17.chatgpt.site/reader.html#page=14).
-Watch the [demonstration clips](https://zerith-25-review.kindpetal17.chatgpt.site/#real-world)
-for bin lining, SKU sorting and bimanual assembly. Playback speeds are marked
+[Table 6](https://zerith.com/blog/zerith-2-5/assets/ZERITH-V2.5-v1.0.pdf#page=14).
+Watch the [demonstration clips](https://zerith.com/blog/zerith-2-5/#field)
+for bin lining and SKU sorting. Playback speeds are marked
 on the clips; SKU sorting is a qualitative demonstration.
 
 ## Model Zoo
@@ -88,6 +88,10 @@ and the H1 platform.
 
 The Hub repositories require authorized access. Simulation policies use FP32;
 the quick-start download script also obtains their required encoders.
+
+## Dataset
+
+**[Zerith-H1-1K](https://huggingface.co/datasets/OpenZerith/Zerith-H1-1K)** provides approximately **1,129 hours** of real-robot demonstrations across **356 task configurations** on the H1 platform. The LeRobot v3.0 release contains three RGB camera views, robot actions and states, and Chinese task annotations. The dataset page includes per-task downloads and loading examples. Data is licensed under **CC BY-NC-SA 4.0**.
 
 ## Quick Start
 
@@ -108,8 +112,8 @@ On Ubuntu/Debian, install system libraries first; omit `sudo` when running as ro
 sudo apt-get update
 sudo apt-get install -y git curl
 
-git clone https://github.com/inFpZero/ZERITH-2.5.git
-cd ZERITH-2.5
+git clone https://github.com/ZERITH-ZLab/ZERITH-V2.5.git
+cd ZERITH-V2.5
 sudo bash scripts/install_libero_system_deps.sh
 conda create --override-channels -c conda-forge -n zerith-inference python=3.12 pip -y
 conda activate zerith-inference
@@ -237,15 +241,15 @@ and [NOTICE](NOTICE).
 
 For research using ZERITH 2.5, refer to the technical report:
 
-**[ZERITH 2.5: From Predictive Power to Policy Learnability](https://zerith-25-review.kindpetal17.chatgpt.site/reader.html)** — ZERITH Z-Lab, Zerith Robotics.
+**[ZERITH V2.5: From Predictive Power to Policy Learnability](https://arxiv.org/abs/2611.23746)** — ZERITH Z-Lab, Zerith Robotics.
 
 ```bibtex
 @techreport{han2026zerith25,
-  title = {ZERITH 2.5: From Predictive Power to Policy Learnability},
+  title = {ZERITH V2.5: From Predictive Power to Policy Learnability},
   author = {Chenxi Han and Xinmiao Yu and Epoch and Orion and Luke and Bin Qian and Dusk and Lyra and Cal and Alvin and Hongbo Duan and Alex and Jiahe Han and Tao Zhang and Guoping Pan and Houde Liu and Yi Cheng},
   institution = {ZERITH Z-Lab},
   year = {2026},
-  url = {https://zerith-25-review.kindpetal17.chatgpt.site/assets/ZERITH-2.5-v1.0.pdf}
+  url = {https://arxiv.org/abs/2611.23746}
 }
 ```
 
